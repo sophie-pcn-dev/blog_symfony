@@ -1,0 +1,88 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Post index{% endblock %}
+
+{% block body %}
+
+        <div style = "padding-right : 200px; padding-left : 200px;">
+ 
+        {% for post in posts %}
+        <div class="main-container" style = "width: 80%; height: auto ; background-color: lightgrey; padding: 40px; margin : 20px; border-radius: 20px;" >
+
+            <h1><i>{{ post.name }}</i></h1>
+            <p>{{ post.resume }}</p>
+            <a href="{{ path('app_post_show', {'id': post.id}) }}" style = "color: black; font-size: 22px; font-weight: bold;"><u>Continue reading...</u></a>
+
+        </div>
+        {% endfor %}
+
+
+        {# second block #}
+        <div style = "display: flex; flex-direction: row;">
+         {% for post in posts %}
+        <div class="secondary-container" style = "width: 80%; height: auto ; background-color: lightgrey; padding: 40px; margin : 20px; border-radius: 20px;" >
+
+            <h1><i>{{ post.name }}</i></h1>
+            <p>{{ post.resume }}</p>
+            <a href="{{ path('app_post_show', {'id': post.id}) }}" style = "color: black; font-size: 22px; font-weight: bold;"><u>Continue reading...</u></a>
+
+        </div>
+        {% endfor %}
+         {% for post in posts %}
+        <div class="secondary-container" style = "width: 80%; height: auto ; background-color: lightgrey; padding: 40px; margin : 20px; border-radius: 20px;" >
+
+            <h1><i>{{ post.name }}</i></h1>
+            <p>{{ post.resume }}</p>
+            <a href="{{ path('app_post_show', {'id': post.id}) }}" style = "color: black; font-size: 22px; font-weight: bold;"><u>Continue reading...</u></a>
+
+        </div>
+        {% endfor %}
+        </div>
+        
+        <div style = "display: flex; flex-direction: row;" >
+        
+        <div style = "padding : 50px; ">
+        
+        <h2 style = "">From the Firehose</h2>
+        {% for post in posts %}
+        <div class="" style = "" >
+
+            <h1><i>{{ post.name }}</i></h1>
+            <small>{{ post.createdAt|date('d/m/Y H:i') }}, {{ post.author }}</small>
+            <p>{{ post.content }}</p>
+            
+
+        </div>
+        {% endfor %}
+        </div>
+
+        <div style = "width : 50%; display: flex; flex-direction: column;">
+        
+            <div class="about" style = "height :auto; background-color:grey; padding:40px;">
+            <h3> About </h3>
+            <p> Customize this section to tell your visitors a little bit about your publication, writers, content, or something else entirely. Totally up to you.</p>
+            </div>
+
+            <div> 
+            
+            <h3> Recents Posts</h3>
+
+                {% for post in posts %}
+                <div class="recent-post" style = "width: 80%; height: auto ; background-color: lightgrey; padding: 40px; margin : 20px; border-radius: 20px; display: flex; flex-direction: row;" >
+
+                <h1><i>{{ post.name }}</i></h1>
+                <p>{{ post.resume }}</p>
+                <a href="{{ path('app_post_show', {'id': post.id}) }}" style = "color: black; font-size: 22px; font-weight: bold;"><u>Continue reading...</u></a>
+
+            </div>
+            {% endfor %}
+            
+            </div>
+
+        </div>
+
+        <hr>
+   </div>
+
+    
+{% endblock %}
