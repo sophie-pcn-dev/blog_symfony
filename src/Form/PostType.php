@@ -27,6 +27,7 @@ class PostType extends AbstractType
                 'choice_label' => 'name',
 
             ])
+            ->add('is_featured')
         ;
     }
 

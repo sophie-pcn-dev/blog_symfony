@@ -4,85 +4,126 @@
 
 {% block body %}
 
-        <div style = "padding-right : 200px; padding-left : 200px;">
- 
-        {% for post in posts %}
-        <div class="main-container" style = "width: 80%; height: auto ; background-color: lightgrey; padding: 40px; margin : 20px; border-radius: 20px;" >
-
-            <h1><i>{{ post.name }}</i></h1>
-            <p>{{ post.resume }}</p>
-            <a href="{{ path('app_post_show', {'id': post.id}) }}" style = "color: black; font-size: 22px; font-weight: bold;"><u>Continue reading...</u></a>
-
-        </div>
-        {% endfor %}
-
-
-        {# second block #}
-        <div style = "display: flex; flex-direction: row;">
-         {% for post in posts %}
-        <div class="secondary-container" style = "width: 80%; height: auto ; background-color: lightgrey; padding: 40px; margin : 20px; border-radius: 20px;" >
-
-            <h1><i>{{ post.name }}</i></h1>
-            <p>{{ post.resume }}</p>
-            <a href="{{ path('app_post_show', {'id': post.id}) }}" style = "color: black; font-size: 22px; font-weight: bold;"><u>Continue reading...</u></a>
-
-        </div>
-        {% endfor %}
-         {% for post in posts %}
-        <div class="secondary-container" style = "width: 80%; height: auto ; background-color: lightgrey; padding: 40px; margin : 20px; border-radius: 20px;" >
-
-            <h1><i>{{ post.name }}</i></h1>
-            <p>{{ post.resume }}</p>
-            <a href="{{ path('app_post_show', {'id': post.id}) }}" style = "color: black; font-size: 22px; font-weight: bold;"><u>Continue reading...</u></a>
-
-        </div>
-        {% endfor %}
-        </div>
+<main class="container">
+        <div class="p-4 p-md-5 mb-4 rounded text-body-emphasis bg-body-secondary">
+            <div class="col-lg-6 px-0">
+           
+                <h1 class="display-4 fst-italic">{{posts_featured[0].name}}</h1>
+                <p class="lead my-3">{{posts_featured[0].resume}}</p>
+                <p class="lead mb-0"><a href="{{ path('app_post_show', {'id': posts_featured[0].id}) }}" class="text-body-emphasis fw-bold">Continue reading...</a></p>
         
-        <div style = "display: flex; flex-direction: row;" >
-        
-        <div style = "padding : 50px; ">
-        
-        <h2 style = "">From the Firehose</h2>
-        {% for post in posts %}
-        <div class="" style = "" >
-
-            <h1><i>{{ post.name }}</i></h1>
-            <small>{{ post.createdAt|date('d/m/Y H:i') }}, {{ post.author }}</small>
-            <p>{{ post.content }}</p>
-            
-
-        </div>
-        {% endfor %}
-        </div>
-
-        <div style = "width : 50%; display: flex; flex-direction: column;">
-        
-            <div class="about" style = "height :auto; background-color:grey; padding:40px;">
-            <h3> About </h3>
-            <p> Customize this section to tell your visitors a little bit about your publication, writers, content, or something else entirely. Totally up to you.</p>
             </div>
+        </div>  
 
-            <div> 
-            
-            <h3> Recents Posts</h3>
+        {# FEATURED SECTION #}
+<div class="row mb-2">
+    {% for post in posts_featured %}
+    <div class="col-md-6">
+        <div class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">
+            <div class="col p-4 d-flex flex-column position-static">
+                <strong class="d-inline-block mb-2 text-primary-emphasis">{{ post.category.name }}</strong>
+                <h3 class="mb-0 text-clamp-1">{{ post.name }}</h3>
+                <div class="mb-1 text-body-secondary">{{ post.createdAt|date('d/m/Y H:i') }}</div>
+                <p class="card-text mb-auto">{{ post.resume }}</p>
+                <a href="{{ path('app_post_show', {'id': post.id}) }}" class="icon-link gap-1 icon-link-hover stretched-link">
+                    Continue reading
+                </a>
+            </div>
+            <div class="col-auto d-none d-lg-block">
+                <svg aria-label="Placeholder: Thumbnail" class="bd-placeholder-img" height="250"
+                    preserveAspectRatio="xMidYMid slice" role="img" width="200" xmlns="http://www.w3.org/2000/svg">
+                    <title>Placeholder</title>
+                    <rect width="100%" height="100%" fill="#55595c"></rect>
+                    <text x="50%" y="50%" fill="#eceeef" dy=".3em">Thumbnail</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
 
+        <div class="row g-5">
+            <div class="col-md-8">
+                <h3 class="pb-4 mb-4 fst-italic border-bottom">
+                    From the Firehose
+                </h3>
                 {% for post in posts %}
-                <div class="recent-post" style = "width: 80%; height: auto ; background-color: lightgrey; padding: 40px; margin : 20px; border-radius: 20px; display: flex; flex-direction: row;" >
-
-                <h1><i>{{ post.name }}</i></h1>
-                <p>{{ post.resume }}</p>
-                <a href="{{ path('app_post_show', {'id': post.id}) }}" style = "color: black; font-size: 22px; font-weight: bold;"><u>Continue reading...</u></a>
-
+                
+                <article class="blog-post">
+                    <h2 class="display-5 link-body-emphasis mb-1">{{post.name}}</h2>
+                    <p class="blog-post-meta">{{ post.createdAt|date('d/m/Y H:i') }}<a href="#">{{ post.author }}</a></p>
+                    <div>{{post.content}}</div>
+                </article>
+                <br><br>
+                {% endfor %}
+                
+                             
+                <nav class="blog-pagination" aria-label="Pagination"> <a class="btn btn-outline-primary rounded-pill"
+                        href="#">Older</a> <a class="btn btn-outline-secondary rounded-pill disabled"
+                        aria-disabled="true">Newer</a> </nav>
             </div>
-            {% endfor %}
-            
-            </div>
+            <div class="col-md-4">
+                <div class="position-sticky" style="top: 2rem;">
+                    <div class="p-4 mb-3 bg-body-tertiary rounded">
+                        <h4 class="fst-italic">About</h4>
+                        <p class="mb-0">Customize this section to tell your visitors a little bit about your
+                            publication, writers, content, or something else entirely. Totally up to you.</p>
+                    </div>
+                    <div>
 
+
+                    {# SECTION RECENT  #}
+                    
+                        <h4 class="fst-italic">Recent posts</h4>
+                        <ul class="list-unstyled">
+
+                            {% for post in posts_recent %}
+                            <br>
+                            <li> <a class="d-flex flex-column flex-lg-row gap-3 align-items-start align-items-lg-center py-3 link-body-emphasis text-decoration-none border-top"
+                                    href="{{ path('app_post_show', {'id': post.id})}}"> <svg aria-hidden="true" class="bd-placeholder-img " height="96"
+                                        preserveAspectRatio="xMidYMid slice" width="100%"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <rect width="100%" height="100%" fill="#777"></rect>
+                                    </svg>
+                                    <div class="col-lg-8">
+                                        <h6 class="mb-0">{{post.name}}</h6> <small
+                                            class="text-body-secondary">{{ post.createdAt|date('d F,  Y') }}</small>
+                                    </div>
+                                </a> </li>
+                            <li> 
+                             {% endfor %}
+                        </ul>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="fst-italic">Archives</h4>
+                        <ol class="list-unstyled mb-0">
+                            <li><a href="#">March 2021</a></li>
+                            <li><a href="#">February 2021</a></li>
+                            <li><a href="#">January 2021</a></li>
+                            <li><a href="#">December 2020</a></li>
+                            <li><a href="#">November 2020</a></li>
+                            <li><a href="#">October 2020</a></li>
+                            <li><a href="#">September 2020</a></li>
+                            <li><a href="#">August 2020</a></li>
+                            <li><a href="#">July 2020</a></li>
+                            <li><a href="#">June 2020</a></li>
+                            <li><a href="#">May 2020</a></li>
+                            <li><a href="#">April 2020</a></li>
+                        </ol>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="fst-italic">Elsewhere</h4>
+                        <ol class="list-unstyled">
+                            <li><a href="#">GitHub</a></li>
+                            <li><a href="#">Social</a></li>
+                            <li><a href="#">Facebook</a></li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
         </div>
+    </main>
 
-        <hr>
-   </div>
 
     
 {% endblock %}

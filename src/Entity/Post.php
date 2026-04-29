@@ -38,6 +38,9 @@ class Post
     #[ORM\Column(length: 255)]
     private ?string $image = null;
 
+    #[ORM\Column(nullable: true)]
+    private ?bool $is_featured = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -123,6 +126,18 @@ class Post
     public function setImage(string $image): static
     {
         $this->image = $image;
+
+        return $this;
+    }
+
+    public function isFeatured(): ?bool
+    {
+        return $this->is_featured;
+    }
+
+    public function setIsFeatured(?bool $is_featured): static
+    {
+        $this->is_featured = $is_featured;
 
         return $this;
     }
